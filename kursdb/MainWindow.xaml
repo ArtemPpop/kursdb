@@ -30,9 +30,9 @@
                 <TextBlock Text="ОТЧЁТЫ" FontWeight="Bold" Margin="0,0,0,10"/>
                 <Button Content="Популярные фильмы" Command="{Binding ShowPopularMoviesCommand}" Margin="0,5"/>
                 <Button Content="Выручка за период" Command="{Binding ShowRevenueReportCommand}" Margin="0,5"/>
-                <Button Content="По жанрам" Margin="0,5"/>
                 <Button Content="По режиссёрам" Margin="0,5"/>
-                <Button Content="По актёрам" Margin="0,5"/>
+                <Button Content="Стоимость по жанрам" Command="{Binding ShowGenreCostCommand}" Margin="0,5"/>
+                <Button Content="По актёрам (по буквам)" Command="{Binding ShowActorSearchCommand}" Margin="0,5"/>
             </StackPanel>
         </Border>
 

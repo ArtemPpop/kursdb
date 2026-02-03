@@ -27,6 +27,7 @@ namespace kursdb
             var dataService = new DataService();
             var viewModel = new MainViewModel(dataService);
             DataContext = viewModel;
+
         }
 
     }

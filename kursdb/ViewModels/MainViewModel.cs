@@ -25,6 +25,9 @@ namespace kursdb.ViewModels
         public ICommand ShowAddMovieCommand { get; }
         public ICommand ShowPopularMoviesCommand { get; }
         public ICommand ShowRevenueReportCommand { get; }
+        public ICommand ShowGenreCostCommand { get; }
+        public ICommand ShowActorSearchCommand { get; }
+
 
         public MainViewModel(IDataService dataService)
         {
@@ -33,6 +36,8 @@ namespace kursdb.ViewModels
             ShowAddMovieCommand = new RelayCommand(() => NavigateTo(new MovieEditorView(), new MovieEditorViewModel(_dataService)));
             ShowPopularMoviesCommand = new RelayCommand(() => NavigateTo(new PopularMoviesView(), new PopularMoviesViewModel(_dataService)));
             ShowRevenueReportCommand = new RelayCommand(() => NavigateTo(new RevenueReportView(), new RevenueReportViewModel(_dataService)));
+            ShowGenreCostCommand = new RelayCommand(() => NavigateTo(new GenreCostView(), new GenreCostViewModel(_dataService)));
+            ShowActorSearchCommand = new RelayCommand(() => NavigateTo(new ActorSearchView(), new ActorSearchViewModel(_dataService)));
 
             // По умолчанию — список фильмов
             NavigateTo(new MoviesView(), new MoviesViewModel(_dataService));
