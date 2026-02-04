@@ -14,7 +14,7 @@ namespace kursdb.Services
 
     public class DataService : IDataService
     {
-        private string GetConnectionString()
+        public string GetConnectionString()
         {
             var config = new ConfigurationBuilder()
                 .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
@@ -23,6 +23,11 @@ namespace kursdb.Services
 
             return config.GetConnectionString("DBConnection")
                    ?? throw new InvalidOperationException("Строка подключения 'DBConnection' не найдена в appsettings.json.");
+        }
+        public async Task<List<Client>> GetAllClientsAsync()
+        {
+            using var context = new KursdbContext();
+            return await context.Clients.ToListAsync();
         }
 
         public async Task<List<Actor>> GetAllActorsAsync()
@@ -46,11 +51,13 @@ namespace kursdb.Services
 
         public async Task<List<Movie>> GetAllMoviesAsync()
         {
-            using var context = new KursdbContext(); // имя твоего DbContext
+            using var context = new KursdbContext();
             return await context.Movies
-                .Include(m => m.Director)      // если есть связь
+                .Include(m => m.Director)      
                 .ToListAsync();
         }
+
+
 
         public async Task SaveMovieAsync(Movie movie)
         {
@@ -58,15 +65,12 @@ namespace kursdb.Services
 
             if (movie.Id == 0)
             {
-                // Добавление
                 context.Movies.Add(movie);
             }
             else
             {
-                // Обновление
                 context.Movies.Update(movie);
-                // Обновляем связи многие-ко-многим вручную
-                context.ChangeTracker.Clear(); // или лучше использовать явное управление связями
+                context.ChangeTracker.Clear(); 
             }
 
             await context.SaveChangesAsync();
@@ -165,5 +169,76 @@ namespace kursdb.Services
             return list;
         }
 
+        public async Task<List<MovieYearDto>> GetMoviesByYearAsync(int year)
+        {
+            var list = new List<MovieYearDto>();
+            using var conn = new SqlConnection(GetConnectionString());
+            await conn.OpenAsync();
+            using var cmd = new SqlCommand("GetMoviesByYear", conn) { CommandType = CommandType.StoredProcedure };
+            cmd.Parameters.Add("@Year", SqlDbType.Int).Value = year;
+            using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+                list.Add(new MovieYearDto
+                {
+                    Title = reader["Title"] as string ?? "",
+                    ReleaseYear = reader["ReleaseYear"] as int? ?? 0
+                });
+            return list;
+        }
+
+        public async Task<List<MovieDirectorDto>> GetMoviesByDirectorAsync(int directorId)
+        {
+            var list = new List<MovieDirectorDto>();
+            using var conn = new SqlConnection(GetConnectionString());
+            await conn.OpenAsync();
+            using var cmd = new SqlCommand("GetMoviesByDirector", conn) { CommandType = CommandType.StoredProcedure };
+            cmd.Parameters.Add("@DirectorId", SqlDbType.Int).Value = directorId;
+            using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+                list.Add(new MovieDirectorDto
+                {
+                    Title = reader["Title"] as string ?? "",
+                    ReleaseYear = reader["ReleaseYear"] as int? ?? 0,
+                    Director = reader["Director"] as string ?? ""
+                });
+            return list;
+        }
+
+        public async Task<List<MovieGenreDto>> GetMoviesByGenreAsync(int genreId)
+        {
+            var list = new List<MovieGenreDto>();
+            using var conn = new SqlConnection(GetConnectionString());
+            await conn.OpenAsync();
+            using var cmd = new SqlCommand("GetMoviesByGenre", conn) { CommandType = CommandType.StoredProcedure };
+            cmd.Parameters.Add("@GenreId", SqlDbType.Int).Value = genreId;
+            using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+                list.Add(new MovieGenreDto
+                {
+                    Title = reader["Title"] as string ?? "",
+                    ReleaseYear = reader["ReleaseYear"] as int? ?? 0,
+                    Genre = reader["Genre"] as string ?? ""
+                });
+            return list;
+        }
+
+        public async Task<List<ClientRentalDto>> GetClientRentalsAsync(int clientId)
+        {
+            var list = new List<ClientRentalDto>();
+            using var conn = new SqlConnection(GetConnectionString());
+            await conn.OpenAsync();
+            using var cmd = new SqlCommand("GetClientRentals", conn) { CommandType = CommandType.StoredProcedure };
+            cmd.Parameters.Add("@ClientId", SqlDbType.Int).Value = clientId;
+            using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+                list.Add(new ClientRentalDto
+                {
+                    Title = reader["Title"] as string ?? "",
+                    RentalDate = DateOnly.FromDateTime(reader["RentalDate"] as DateTime? ?? DateTime.Today)
+                });
+            return list;
+        }
+
+       
     }
 }

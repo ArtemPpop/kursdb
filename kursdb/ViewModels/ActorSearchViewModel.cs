@@ -40,7 +40,7 @@ namespace kursdb.ViewModels
         {
             _dataService = dataService;
             SearchCommand = new RelayCommand(SearchAsync);
-            SearchAsync(); // загрузить по умолчанию
+            SearchAsync(); 
         }
 
         private async void SearchAsync()

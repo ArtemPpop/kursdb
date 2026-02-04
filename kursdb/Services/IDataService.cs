@@ -7,17 +7,26 @@ using System.Threading.Tasks;
 
 namespace kursdb.Services
 {
+
+
+
         public interface IDataService
         {
-            Task<List<Movie>> GetAllMoviesAsync();
-            Task<List<Director>> GetAllDirectorsAsync();
-            Task<List<Genre>> GetAllGenresAsync();
-            Task<List<Actor>> GetAllActorsAsync();
-            Task SaveMovieAsync(Movie movie);
-            Task<List<PopularMovieDto>> GetPopularMoviesAsync();
-            Task<decimal> GetRevenueByPeriodAsync(DateOnly startDate, DateOnly endDate);
-            Task<List<GenreCostDto>> GetTotalCostByGenreAsync();
-            Task<List<MovieByActorDto>> GetMoviesByActorInitialsAsync(char startChar, char endChar);
+        Task<List<Movie>> GetAllMoviesAsync();
+        Task<List<Director>> GetAllDirectorsAsync();
+        Task<List<Genre>> GetAllGenresAsync();
+        Task<List<Actor>> GetAllActorsAsync();
+        Task<List<Client>> GetAllClientsAsync();
+        Task SaveMovieAsync(Movie movie);
+        Task<List<PopularMovieDto>> GetPopularMoviesAsync();
+        Task<decimal> GetRevenueByPeriodAsync(DateOnly startDate, DateOnly endDate);
+        Task<List<GenreCostDto>> GetTotalCostByGenreAsync();
+        Task<List<MovieByActorDto>> GetMoviesByActorInitialsAsync(char startChar, char endChar);
+        Task<List<MovieYearDto>> GetMoviesByYearAsync(int year);
+        Task<List<MovieDirectorDto>> GetMoviesByDirectorAsync(int directorId);
+        Task<List<MovieGenreDto>> GetMoviesByGenreAsync(int genreId);
+        Task<List<ClientRentalDto>> GetClientRentalsAsync(int clientId);
+        string GetConnectionString();
     }
     
 }

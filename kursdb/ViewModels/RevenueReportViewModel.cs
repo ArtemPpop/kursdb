@@ -12,7 +12,7 @@ namespace kursdb.ViewModels
         private readonly IDataService _dataService;
         private DateOnly _startDate = DateOnly.FromDateTime(DateTime.Today.AddDays(-30));
         private DateOnly _endDate = DateOnly.FromDateTime(DateTime.Today);
-        private string _revenueText = "Нажмите «Рассчитать»";
+        private string _revenueText = "Рассчитать";
 
         public DateOnly StartDate
         {
