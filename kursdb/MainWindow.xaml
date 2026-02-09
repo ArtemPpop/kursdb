@@ -16,64 +16,35 @@
 
         <!-- Боковое меню -->
         <Border Grid.Column="0" Background="#FFEEEEEE" Padding="15">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ScrollViewer>
                 <StackPanel>
-                    <TextBlock Text="ОСНОВНОЕ" FontWeight="Bold" FontSize="14" Margin="0,0,0,12"/>
+                    <TextBlock Text="ОСНОВНОЕ" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Button Content="Прайс-лист" Command="{Binding ShowPriceListCommand}" Margin="0,4"/>
+                    <Button Content="Добавить фильм" Command="{Binding ShowAddMovieCommand}" Margin="0,4"/>
+                    <Button Content="Анкета клиента" Command="{Binding ShowClientFormCommand}" Margin="0,4"/>
 
-                    <Button Content="Прайс-лист" 
-                            Command="{Binding ShowPriceListCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
+                    <Separator Margin="0,12"/>
 
-                    <Button Content="Добавить фильм" 
-                            Command="{Binding ShowAddMovieCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="ПРОКАТ" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Button Content="Выдать диск" Command="{Binding ShowRentalCommand}" Margin="0,4"/>
+                    <Button Content="Вернуть диск" Command="{Binding ShowReturnCommand}" Margin="0,4"/>
 
-                    <Button Content="Анкета клиента" 
-                            Command="{Binding ShowClientFormCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
+                    <Separator Margin="0,12"/>
 
-                    <Separator Margin="0,15"/>
-
-                    <TextBlock Text="ОТЧЁТЫ" FontWeight="Bold" FontSize="14" Margin="0,0,0,12"/>
-
-                    <Button Content="По году выпуска" 
-                            Command="{Binding ShowByYearCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
-
-                    <Button Content="По режиссёру" 
-                            Command="{Binding ShowByDirectorCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
-
-                    <Button Content="По жанру" 
-                            Command="{Binding ShowByGenreCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
-
-                    <Button Content="По актёрам (буквы)" 
-                            Command="{Binding ShowByActorCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
-
-                    <Button Content="Популярные фильмы" 
-                            Command="{Binding ShowPopularMoviesCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
-
-                    <Button Content="Стоимость по жанрам" 
-                            Command="{Binding ShowCostByGenreCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
-
-                    <Button Content="Выручка за период" 
-                            Command="{Binding ShowRevenueReportCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
-
-                    <Button Content="Диски у клиента" 
-                            Command="{Binding ShowClientRentalsCommand}" 
-                            Margin="0,5" Padding="8,4" HorizontalAlignment="Stretch"/>
+                    <TextBlock Text="ОТЧЁТЫ" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Button Content="По году выпуска" Command="{Binding ShowByYearCommand}" Margin="0,4"/>
+                    <Button Content="По режиссёру" Command="{Binding ShowByDirectorCommand}" Margin="0,4"/>
+                    <Button Content="По жанру" Command="{Binding ShowByGenreCommand}" Margin="0,4"/>
+                    <Button Content="По актёрам" Command="{Binding ShowByActorCommand}" Margin="0,4"/>
+                    <Button Content="Популярные фильмы" Command="{Binding ShowPopularMoviesCommand}" Margin="0,4"/>
+                    <Button Content="Стоимость по жанрам" Command="{Binding ShowCostByGenreCommand}" Margin="0,4"/>
+                    <Button Content="Выручка за период" Command="{Binding ShowRevenueReportCommand}" Margin="0,4"/>
+                    <Button Content="Диски у клиента" Command="{Binding ShowClientRentalsCommand}" Margin="0,4"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
 
         <!-- Основной контент -->
-        <ContentPresenter Grid.Column="1" 
-                         Content="{Binding CurrentView}" 
-                         Margin="15"/>
+        <ContentPresenter Grid.Column="1" Content="{Binding CurrentView}" Margin="15"/>
     </Grid>
 </Window>

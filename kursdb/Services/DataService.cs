@@ -239,6 +239,90 @@ namespace kursdb.Services
             return list;
         }
 
-       
+        public async Task IssueMovieAsync(int clientId, int movieId)
+        {
+            var connStr = GetConnectionString();
+            using var conn = new SqlConnection(connStr);
+            await conn.OpenAsync();
+
+            using var cmd = new SqlCommand("IssueMovie", conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add("@ClientId", System.Data.SqlDbType.Int).Value = clientId;
+            cmd.Parameters.Add("@MovieId", System.Data.SqlDbType.Int).Value = movieId;
+
+            await cmd.ExecuteNonQueryAsync();
+        }
+        public async Task<List<ActiveRentalDto>> GetActiveRentalsAsync()
+        {
+            var connStr = GetConnectionString();
+            var rentals = new List<Rental>();
+
+            using var conn = new SqlConnection(connStr);
+            await conn.OpenAsync();
+
+            using var cmd = new SqlCommand(@"
+        SELECT r.Id, c.FullName, m.Title, r.RentalDate
+        FROM Rentals r
+        JOIN Clients c ON r.ClientId = c.Id
+        JOIN Movies m ON r.MovieId = m.Id
+        WHERE r.IsReturned = 0", conn);
+
+            var list = new List<ActiveRentalDto>();
+            using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                list.Add(new ActiveRentalDto
+                {
+                    RentalId = reader.GetInt32("Id"),
+                    ClientName = reader.GetString("FullName"),
+                    MovieTitle = reader.GetString("Title"),
+                    RentalDate = DateOnly.FromDateTime(reader.GetDateTime("RentalDate"))
+                });
+            }
+            return list;
+        }
+        public async Task ReturnMovieAsync(int rentalId)
+        {
+            var connStr = GetConnectionString();
+            using var conn = new SqlConnection(connStr);
+            await conn.OpenAsync();
+
+            using var cmd = new SqlCommand("ReturnMovie", conn);
+            cmd.CommandType = System.Data.CommandType.StoredProcedure;
+            cmd.Parameters.Add("@RentalId", System.Data.SqlDbType.Int).Value = rentalId;
+
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        public async Task<List<AvailableMovieDto>> GetAvailableMoviesAsync()
+        {
+            var connStr = GetConnectionString();
+            var movies = new List<AvailableMovieDto>();
+
+            using var conn = new SqlConnection(connStr);
+            await conn.OpenAsync();
+
+            using var cmd = new SqlCommand("GetAvailableMovies", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                movies.Add(new AvailableMovieDto
+                {
+                    Id = reader.GetInt32("Id"),
+                    Title = reader.GetString("Title"),
+                    ReleaseYear = reader.GetInt32("ReleaseYear"),
+                    PricePerDay = reader.GetDecimal("PricePerDay"),
+                    DirectorName = reader.IsDBNull("DirectorName") ? null : reader.GetString("DirectorName")
+                });
+            }
+
+            return movies;
+        }
+
+
+
+
     }
 }

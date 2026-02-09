@@ -64,7 +64,7 @@ namespace kursdb.ViewModels
             try
             {
                 await _dataService.SaveMovieAsync(Movie);
-                MessageBox.Show("Фильм сохранён!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Фильм сохранён", "Успешно", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {

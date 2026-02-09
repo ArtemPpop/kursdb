@@ -7,9 +7,9 @@ public partial class Rental
 {
     public int Id { get; set; }
 
-    public int? ClientId { get; set; }
+    public int? ClientId { get; set; } = null!;
 
-    public int? MovieId { get; set; }
+    public int? MovieId { get; set; } = null!;
 
     public DateOnly RentalDate { get; set; }
 

@@ -26,6 +26,10 @@ namespace kursdb.Services
         Task<List<MovieDirectorDto>> GetMoviesByDirectorAsync(int directorId);
         Task<List<MovieGenreDto>> GetMoviesByGenreAsync(int genreId);
         Task<List<ClientRentalDto>> GetClientRentalsAsync(int clientId);
+        Task IssueMovieAsync(int clientId, int movieId);
+        Task<List<ActiveRentalDto>> GetActiveRentalsAsync();
+        Task ReturnMovieAsync(int rentalId);
+        Task<List<AvailableMovieDto>> GetAvailableMoviesAsync();
         string GetConnectionString();
     }
     

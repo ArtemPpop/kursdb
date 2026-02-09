@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="kursdb.Views.RentalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:kursdb.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Выдача диска клиенту" FontSize="16" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Клиент:" FontWeight="Bold"/>
+            <ComboBox ItemsSource="{Binding Clients}"
+                      SelectedItem="{Binding SelectedClient}"
+                      DisplayMemberPath="FullName"
+                      MinWidth="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,15">
+            <TextBlock Text="Фильм:" FontWeight="Bold"/>
+            <ComboBox ItemsSource="{Binding Movies}"
+                      SelectedItem="{Binding SelectedMovie}"
+                      DisplayMemberPath="Title"
+                      MinWidth="250"/>
+        </StackPanel>
+
+        <Button Grid.Row="3" Content="Выдать диск"
+                Command="{Binding IssueCommand}"
+                Padding="10" Width="120" HorizontalAlignment="Left"/>
+    </Grid>
+</UserControl>
